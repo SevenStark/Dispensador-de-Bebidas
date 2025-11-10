@@ -1,2 +1,3 @@
-# dispensador-de-bebidas
+# Dispensador-de-Bebidas
 Proyecto final de Instrumentacion Electronica II
+Sistema de control de bebidas usando un sensor para leer los colores en un tarjeta que determina el contenedor de la bebida a dispensar, se usa tambien y sensor YF-201 para determinar el flujo y determinar la cantidad dispensada, tambien se usa un sensor optico para determinar si hay vaso o no, usando tres botones para que el usuario determine el tamaño de bebida que desea, en paralelo de mide la temperatura (con una termocupla) de 1 recipiente, el nivel de liquido (con un sensor ultrasonico) y el peso que tiene el recipiente (galga extesiometrica de (1KG).
