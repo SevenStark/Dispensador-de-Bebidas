@@ -7,7 +7,7 @@
 float flujoAcumulado = 0;
 volatile unsigned char contadorPulsos = 0;  // Variable que aumenta con cada pulso
 unsigned long tiempoAnterior = 0;
-float factorCalibracion = 4.5;  // Ajustar según pruebas
+float factorCalibracion = 7.5;  // Ajustar según pruebas
 float flujo = 0.0;
 float volumenTotal = 0.0;
 
@@ -31,7 +31,7 @@ void setupYF() {
 float lecturaYF() {
   unsigned long tiempoActual = millis();
   
-  if (tiempoActual - tiempoAnterior >= 1000) {  // cada 1 segundo
+  if (tiempoActual - tiempoAnterior >= 250) {  // cada 1 segundo
     flujo = (contadorPulsos / factorCalibracion); // L/min aproximado
     flujo = flujo / 60.0;                         // convertir a L/s
     volumenTotal += flujo;                        // acumular volumen

@@ -22,28 +22,25 @@ void loop() {
    char recipiente = gaseosa();
    float litros = lecturaYF();
    float boton = cantidad();
-
+   
+   
    if (!dispensando && boton > 0){      //determina si se selecciono o no un vaso y usa la bandera para no dejar escoger otro mientras esta dispensandose
       vaso = boton;
-      Serial.print("Vaso seleccionado: ");
-      Serial.println(vaso);
-      
+      reiniciarYF();     
    }
-     
-   if(recipiente != 0 && litros < vaso && vaso > 0 && !hayFallaFlujo()){
-      activarBomba(recipiente);
-      dispensando = true;       //bloquea que no se pueda seleccionar otro vaso mientras se este sirviendo 
-   }  
-   else if ((litros >= vaso || hayFallaFlujo()) && dispensando ) {
+   Serial.print("Litros   :     ");
+   Serial.println(litros);
+   Serial.print("Vaso     :     ");
+   Serial.println(vaso);
+   
+   if(recipiente != 0 && litros < vaso ){ //&& vaso > 0 && !hayFallaFlujo()){
+      activarBomba(recipiente);  
+      //dispensando = true;       //bloquea que no se pueda seleccionar otro vaso mientras se este sirviendo 
+   }
+   else if (litros >= vaso ){//|| hayFallaFlujo()) && dispensando ) {
       desactivarBomba(recipiente);
-      dispensando = false; // libera la seleccion del tamaño
       
-      if (hayFallaFlujo()) {
-        Serial.println("Falla en el sensor de flujo: bomba apagada por seguridad.");
-      } else {
-        Serial.println("DISFRUTA TU BEBIDA... !");
-      }
-
-      reiniciarYF(); // reinicia valores para el siguiente ciclo
-   }
+      //dispensando = false; // libera la seleccion del tamaño
+   }  
+   
 }
