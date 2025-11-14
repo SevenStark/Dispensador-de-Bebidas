@@ -1,3 +1,4 @@
+
 #ifndef yf201                //esto evita incluciones multiples
 #define yf201
 #define sensorYF 15  // Pin de señal del YF-201
@@ -7,7 +8,7 @@
 float flujoAcumulado = 0;
 volatile unsigned char contadorPulsos = 0;  // Variable que aumenta con cada pulso
 unsigned long tiempoAnterior = 0;
-float factorCalibracion = 7.5;  // Ajustar según pruebas
+float factorCalibracion = 7.8;              // Ajustar según pruebas
 float flujo = 0.0;
 float volumenTotal = 0.0;
 
@@ -34,29 +35,16 @@ float lecturaYF() {
   if (tiempoActual - tiempoAnterior >= 250) {  // cada 1 segundo
     flujo = (contadorPulsos / factorCalibracion); // L/min aproximado
     flujo = flujo / 60.0;                         // convertir a L/s
-    volumenTotal += flujo;                        // acumular volumen
-
+    volumenTotal += flujo;                      // acumular volumen
     contadorPulsos = 0;
     tiempoAnterior = tiempoActual;
-        
-    if ((millis() - ultimoFlujo) > tiempoMaximo) {      // Detecta si hay falla: si pasan más de X segundos sin flujo
-      fallaSensor = true;
-    } else {
-      fallaSensor = false;
-    }
   }
   return volumenTotal;
 }
-
-
-bool hayFallaFlujo() {    // función para consultar si hay falla
-  return fallaSensor;
-}
-
-
 void reiniciarYF() {      // Reinicia para comenzar otra medición
   volumenTotal = 0;
-  fallaSensor = false;
+  flujo = 0;
+  //fallaSensor = false;
 }
 
 #endif //cierra el .h para evitar saturacion

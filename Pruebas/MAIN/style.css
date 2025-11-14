@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Secular+One&display=swap');
+*{
+    padding:0;
+    margin: 0;
+    color: #000;
+    font-family: 'Secular One', sans-serif; 
+}
+body{
+    width: 100vw;
+    height: 100vh;
+}
+.card__container{
+    width: 100%;
+    height: 100%;
+}
+.card__container__main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    gap: 20px;
+}
+.card__container__main__left{
+    background-color: hsl(247, 89%, 59%);
+    padding: 10px 40px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    height: 40%;
+}
+.card__container__main__left__container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: fit-content;
+}
+.card__container__main__left__container__title{
+    height: fit-content;
+    width: 100%;
+    text-align: center;
+}
+.card__container__main__left__container__title p{
+    color: rgb(239, 238, 237);
+}
+.card__container__main__left__container__circle{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-image: linear-gradient(rgba(73, 73, 204, 0.849), rgba(46, 46, 175, 0.651),rgba(79, 79, 199, 0.438),rgba(99, 99, 230, 0.288),rgba(228, 228, 233, 0));
+    border: 0px solid #000;
+    border-radius: 50%;  
+    height: 180px;
+    width: 180px;
+     
+}
+.card__container__main__left__container__circle h3{
+    height: 60px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    font-size: 60px;
+    font-weight: normal;
+}
+.card__container__main__left__container__circle p{
+    text-align: center;
+    color: rgb(169, 185, 199);
+    font-size: 17px;
+    font-weight:lighter;
+}
+.card__container__main__left__container__subtitle h2{
+    color: #fff;
+}
+.card__container__main__left__container__description{
+    text-align: center;
+}
+.card__container__main__left__container__description p{
+    color: #cdcbcb;
+    font-weight: lighter;
+}
+.card__container__main__right{
+    width: 100%;
+    height: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card__container__main__right__container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 20px;
+    gap: 20px;
+}
+.card__container__main__right__title{
+    width: 100%;
+    display: flex;
+    height: fit-content;
+    justify-content: center;
+    align-items: center;
+}
+.card__container__main__right__list{
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    width: 100%;
+    gap: 15px;
+}
+.list__1{
+    background-color:#fdd8ce;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 10px;
+}
+.list__1__right{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    gap: 5px;
+}
+.list__1__right :nth-child(3){
+    color: #8d8c8c;
+}
+.list__1__left{
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+}
+.list__1__left img{
+    height: 25px;
+    width: 25px;
+}
+.list__2{
+    background-color:#ffe99c;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 10px;
+}
+.list__2__right{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    gap: 5px;
+}
+.list__2__right :nth-child(3){
+    color: #8d8c8c;
+}
+.list__2__left{
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+}
+.list__2__left img{
+    height: 25px;
+    width: 25px;
+}
+.list__3{
+    background-color:rgb(190, 237, 144);
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 10px;
+}
+.list__3__right{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    gap: 5px;
+}
+.list__3__right :nth-child(3){
+    color: #8d8c8c;
+}
+.list__3__left{
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+}
+.list__3__left img{
+    height: 25px;
+    width: 25px;
+}
+.list__4{
+    background-color:rgb(132, 154, 227);
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 10px;
+}
+.list__4__right{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    gap: 5px;
+}
+.list__4__right :nth-child(3){
+    color: #8d8c8c;
+}
+.list__4__left{
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    gap: 10px;
+}
+.list__4__left img{
+    height: 25px;
+    width: 25px;
+}
+.card__container__main__right__buton{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+button {
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    border: 0 solid #000;
+    background-color: #303B5A;
+}
+button p{
+    font-size: x-large;
+    padding: 10px;
+    color: white;
+    font-weight: lighter;
+}
+@media screen and (min-width: 600px) {
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .card__container{
+        border-radius: 20px;
+        height: 60%;
+        width: 45%;
+    }
+    .card__container__main{
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+        width: 100%;
+        gap: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 5px 3px #00000059;
+    }
+    .card__container__main__left{
+        background-color: hsl(247, 89%, 59%);
+        border-radius: 15px;
+        height: 100%;
+        width: 50%;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .card__container__main__left__container{
+        padding: 20px;
+    }
+    .card__container__main__right{
+        width: 50%;
+        height: 100%;
+        padding: 0px 20px;
+    }
+    .card__container__main__right__container{
+        width: 100%;
+        height: fit-content;        
+        padding: 10px 0px;
+    }
+    .card__container__main__right__title{
+        width: 100%;
+        display: flex;
+        height: fit-content;
+    }
+    .card__container__main__right__list{
+        display: flex;
+        flex-direction: column;
+        height: fit-content;
+        width: 100%;
+        gap: 10px;
+    }
+    .list__1{
+        padding: 10px;
+    }
+    .list__2{
+        padding: 10px;
+    }
+    .list__3{
+        padding: 10px;
+    }
+    .list__4{
+        padding: 10px;
+    }
+    button p{
+        font-size: x-large;
+        padding: 0px;
+        color: white;
+        font-weight: lighter;
+    }
+    button p{
+        font-size: x-large;
+        padding: 4px;
+        color: white;
+        font-weight: lighter;
+    }
+}

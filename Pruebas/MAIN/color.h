@@ -5,7 +5,7 @@
 char gaseosa(){
   char detectar;
   byte ldr = analogRead(detectorColor)/30;
-  delay(500);// para que no hayan picos en las lecturas de la LDR
+  delay(100);// para que no hayan picos en las lecturas de la LDR
   
   if (ldr >=85 && ldr <=95){
     detectar = a;// no poner comillas
