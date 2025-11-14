@@ -361,7 +361,7 @@ button p{
                         <p> DISPENSADOR DE BEBIDAS </p>
                     </div>
                     <div class="card__container__main__left__container__circle">
-                        <h3><div class=''>%Y_VALUE% </div></h3>
+                        <h3><div class=''>%recipiente% </div></h3>
                         <p class="x">Gaseosa escogida</p>
                     </div>
                     <div class="card__container__main__left__container__subtitle">
@@ -384,7 +384,7 @@ button p{
                                         <p>Vaso</p>
                                     </div>   
                                     <div class="list__1__right">
-                                        <p><div class=''>%Y_VALUE% </div></p>
+                                        <p><div class=''>%permisoVaso% </div></p>
                                     </div>
                             </div>
                             <div class="list__2">
@@ -393,7 +393,7 @@ button p{
                                     <p>Tamaño</p>
                                 </div>   
                                 <div class="list__2__right">
-                                    <p><div class=''>%Y_VALUE% </div></p>
+                                    <p><div class=''>%boton% </div></p>
                                     <p>/</p>
                                     <p>Onz</p>
                                 </div>
@@ -404,7 +404,7 @@ button p{
                                     <p>Caudal</p>
                                 </div>   
                                 <div class="list__3__right">
-                                    <p><div class=''>%Y_VALUE% </div></p>
+                                    <p><div class=''>%litros% </div></p>
                                     <p> / </p>
                                     <p>Litros</p>
                                 </div>
@@ -415,7 +415,7 @@ button p{
                                     <p>Peso</p>
                                 </div>    
                                 <div class="list__4__right">
-                                    <p><div class=''>%Y_VALUE% </div></p>
+                                    <p><div class=''>%pesoBascula% </div></p>
                                     <p> / </p>
                                     <p>Kg</p>
                                 </div>

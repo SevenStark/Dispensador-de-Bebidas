@@ -4,8 +4,8 @@
 int x = 0;
 int y = 100;
 
-const char* ssid = "DULCE_MARIA";       // Configuración Wi-Fi
-const char* password = "Dulce1234";
+const char* ssid = "sevenstark";       // Configuración Wi-Fi
+const char* password = "12345677";
 
 WiFiServer server(80);      // Crear servidor web
 

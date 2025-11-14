@@ -1,16 +1,23 @@
 #ifndef vaso
 #define vaso
 int pinEntrada = 34;   
-bool pin = 0;
+String pin;
 
 void setupVaso() {
   Serial.begin(115200);
   pinMode(pinEntrada, INPUT);
 }
 
-bool loopVaso() {
-  pin = digitalRead(pinEntrada); 
-  Serial.println("Hay vaso ? 0 = SI / 1 = NO:  "+ String(pin)); 
+String loopVaso() {
+  bool pinLector = digitalRead(pinEntrada);
+  
+  if (pinLector == 0){
+    pin = "SI"; 
+  }
+  else{
+    pin = "NO";
+  }
+  Serial.println("Hay vaso?  "+ String(pin)); 
   return pin;
 }
 
