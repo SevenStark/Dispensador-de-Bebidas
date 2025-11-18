@@ -7,15 +7,15 @@ char gaseosa(){
   byte ldr = analogRead(detectorColor)/30;
   
   if (ldr >=85 && ldr <=95){
-    detectar = a;// no poner comillas
+    detectar = A;// no poner comillas
   }else if (ldr >=96 && ldr <=105){
-    detectar = b;//no poner comillas
+    detectar = B;//no poner comillas
   }else if (ldr >=106 && ldr <=113){
-    detectar = c;//no poner comillas
+    detectar = C;//no poner comillas
   }else if (ldr >=115 && ldr <=124){
-    detectar = d;//no poner comillas
+    detectar = D;//no poner comillas
   }else if (ldr >=125 && ldr >=130){
-    detectar = e;//no poner comillas
+    detectar = E;//no poner comillas
   }else {
     detectar = 0;
   }

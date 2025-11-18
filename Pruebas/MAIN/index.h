@@ -6,7 +6,6 @@ const char pagina[] PROGMEM = R"rawliteral(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DISPENSADOR DE BEBIDAS</title>
-    <meta http-equiv='refresh' content='1'>
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Secular+One&display=swap');
 *{
@@ -353,6 +352,7 @@ button p{
     </style>
 </head>
 <body>
+
     <div class="card__container">
         <div class="card__container__main">
             <div class="card__container__main__left">
@@ -361,7 +361,7 @@ button p{
                         <p> DISPENSADOR DE BEBIDAS </p>
                     </div>
                     <div class="card__container__main__left__container__circle">
-                        <h3><div class=''>%recipiente% </div></h3>
+                        <h3><span id="recipienteSalida">%recipienteSalida%</span></h3>
                         <p class="x">Gaseosa escogida</p>
                     </div>
                     <div class="card__container__main__left__container__subtitle">
@@ -384,7 +384,7 @@ button p{
                                         <p>Vaso</p>
                                     </div>   
                                     <div class="list__1__right">
-                                        <p><div class=''>%permisoVaso% </div></p>
+                                        <span id="permisoVaso">%permisoVaso%</span><br>
                                     </div>
                             </div>
                             <div class="list__2">
@@ -393,7 +393,7 @@ button p{
                                     <p>Tamaño</p>
                                 </div>   
                                 <div class="list__2__right">
-                                    <p><div class=''>%boton% </div></p>
+                                    <p><span id="vasoSel">%vasoSel%</span><br></p>
                                     <p>/</p>
                                     <p>Onz</p>
                                 </div>
@@ -404,7 +404,7 @@ button p{
                                     <p>Caudal</p>
                                 </div>   
                                 <div class="list__3__right">
-                                    <p><div class=''>%litros% </div></p>
+                                    <p><span id="litros">%litros%</span><br></p>
                                     <p> / </p>
                                     <p>Litros</p>
                                 </div>
@@ -415,7 +415,7 @@ button p{
                                     <p>Peso</p>
                                 </div>    
                                 <div class="list__4__right">
-                                    <p><div class=''>%pesoBascula% </div></p>
+                                    <p><span id="pesoBascula">%pesoBascula%</span><br></p>
                                     <p> / </p>
                                     <p>Kg</p>
                                 </div>
@@ -441,6 +441,21 @@ button p{
             </div>
         </div>
     </div>
+<script>
+function actualizarDatos() {
+    fetch("/data")
+        .then(resp => resp.json())
+        .then(data => {
+            document.getElementById("recipienteSalida").innerText = data.recipienteSalida;
+            document.getElementById("litros").innerText = data.litros;
+            document.getElementById("vasoSel").innerText = data.vasoSel;
+            document.getElementById("pesoBascula").innerText = data.pesoBascula;
+            document.getElementById("permisoVaso").innerText = data.permisoVaso;
+        });
+}
+
+setInterval(actualizarDatos, 100); // cada 300 ms
+</script>
 </body>
 </html>
 )rawliteral";

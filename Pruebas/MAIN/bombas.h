@@ -1,24 +1,24 @@
 #ifndef bombas
 #define bombas
 
-#define a 16           //pines ENA o ENB para activar las bombas
-#define b 17
-#define c 18
-#define d 19
-#define e 21
+#define A 16           //pines ENA o ENB para activar las bombas
+#define B 17
+#define C 18
+#define D 19
+#define E 21
 
-void desactivarBomba(char bomba){
+void desactivarBomba(uint8_t bomba){
   digitalWrite(bomba, LOW);
 }
-void activarBomba(char bomba){
+void activarBomba(uint8_t bomba){
   digitalWrite(bomba, HIGH);
 }
 void activarSolo(char bomba){
-  desactivarBomba(a);
-  desactivarBomba(b);
-  desactivarBomba(c);
-  desactivarBomba(d);
-  desactivarBomba(e);
+  desactivarBomba(A);
+  desactivarBomba(B);
+  desactivarBomba(C);
+  desactivarBomba(D);
+  desactivarBomba(E);
   
   if (bomba != 0){
     activarBomba(bomba);
@@ -26,16 +26,16 @@ void activarSolo(char bomba){
 }
 
 void setupBombas() {
-  pinMode(a, OUTPUT);    //definiendo los pines como salida 
-  pinMode(b, OUTPUT);
-  pinMode(c, OUTPUT);
-  pinMode(d, OUTPUT);
-  pinMode(e, OUTPUT);
-  digitalWrite(a, LOW);  // inicializandolas apagadas
-  digitalWrite(b, LOW);
-  digitalWrite(c, LOW);
-  digitalWrite(d, LOW);
-  digitalWrite(e, LOW);
+  pinMode(A, OUTPUT);    //definiendo los pines como salida 
+  pinMode(B, OUTPUT);
+  pinMode(C, OUTPUT);
+  pinMode(D, OUTPUT);
+  pinMode(E, OUTPUT);
+  digitalWrite(A, LOW);  // inicializandolas apagadas
+  digitalWrite(B, LOW);
+  digitalWrite(C, LOW);
+  digitalWrite(D, LOW);
+  digitalWrite(E, LOW);
 }
 
 #endif

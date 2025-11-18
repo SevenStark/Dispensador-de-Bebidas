@@ -5,23 +5,23 @@
 #define tamaño2 22
 #define tamaño3 23
 
-#define vasoPequeño 3.70   // 7 oz     
-#define vasoMediano 4.73   // 11 oz     
-#define vasoGrande  6.20   // 16 oz
+#define vasoPequeño 6000   // 7 oz     
+#define vasoMediano 10000   // 11 oz     
+#define vasoGrande  15000   // 16 oz
 
 
 float cantidad() {
   float seleccion;
   if(digitalRead(tamaño1) == LOW){
-    delay(5);                                          //evita rebotes de los botones
+    delay(3);                                          //evita rebotes de los botones
     seleccion = vasoPequeño;
   }
   else if(digitalRead(tamaño2) == LOW){
-    delay(5);                                          //evita rebotes de los botones
+    delay(3);                                          //evita rebotes de los botones
     seleccion = vasoMediano;
   }
   else if(digitalRead(tamaño3) == LOW){
-    delay(5);                                          //evita rebotes de los botones
+    delay(3);                                          //evita rebotes de los botones
     seleccion = vasoGrande;
   }
   else {
