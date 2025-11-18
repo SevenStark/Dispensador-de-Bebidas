@@ -5,9 +5,9 @@
 #define tamaño2 22
 #define tamaño3 23
 
-#define vasoPequeño 4.50   // 7 oz     
-#define vasoMediano 6.80   // 11 oz     
-#define vasoGrande  4.73   // 16 oz
+#define vasoPequeño 3.70   // 7 oz     
+#define vasoMediano 4.73   // 11 oz     
+#define vasoGrande  6.20   // 16 oz
 
 
 float cantidad() {
@@ -15,21 +15,17 @@ float cantidad() {
   if(digitalRead(tamaño1) == LOW){
     delay(5);                                          //evita rebotes de los botones
     seleccion = vasoPequeño;
-    Serial.println("SE SELECCIONO EL VASO PEQUEÑO");
   }
   else if(digitalRead(tamaño2) == LOW){
     delay(5);                                          //evita rebotes de los botones
     seleccion = vasoMediano;
-    Serial.println("SE SELECCIONO EL VASO MEDIANO");
   }
   else if(digitalRead(tamaño3) == LOW){
     delay(5);                                          //evita rebotes de los botones
     seleccion = vasoGrande;
-     Serial.println("SE SELECCIONO EL VASO GRANDE");
   }
   else {
     seleccion = 0;
-     Serial.println("NINGUN VASO SELECCIONADO");
   }
   return seleccion;
 }

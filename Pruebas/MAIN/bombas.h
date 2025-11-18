@@ -1,17 +1,28 @@
 #ifndef bombas
 #define bombas
+
 #define a 16           //pines ENA o ENB para activar las bombas
 #define b 17
 #define c 18
 #define d 19
 #define e 21
 
-void activarBomba(char bomba){
-  digitalWrite(bomba, HIGH);
-}  
-
 void desactivarBomba(char bomba){
   digitalWrite(bomba, LOW);
+}
+void activarBomba(char bomba){
+  digitalWrite(bomba, HIGH);
+}
+void activarSolo(char bomba){
+  desactivarBomba(a);
+  desactivarBomba(b);
+  desactivarBomba(c);
+  desactivarBomba(d);
+  desactivarBomba(e);
+  
+  if (bomba != 0){
+    activarBomba(bomba);
+  }
 }
 
 void setupBombas() {

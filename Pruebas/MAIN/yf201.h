@@ -8,7 +8,7 @@
 float flujoAcumulado = 0;
 volatile unsigned char contadorPulsos = 0;  // Variable que aumenta con cada pulso
 unsigned long tiempoAnterior = 0;
-float factorCalibracion = 7.8;              // Ajustar según pruebas
+float factorCalibracion = 8.8;              // AJUSTADO A 8.5 Y DA UN POCO MAS CONCISTENTE
 float flujo = 0.0;
 float volumenTotal = 0.0;
 

@@ -58,11 +58,11 @@ float pesaje() {
     float peso = pendiente * lecturaNeta + intercepto;    // Calcular peso usando la regresión
     if (peso < 0) peso = 0;                               // evitar negativos
 
-    Serial.print("Lectura: ");
-    Serial.print(lecturaCruda);
-    Serial.print(" | Peso: ");
-    Serial.print(peso, 2);
-    Serial.println(" g");
+    //Serial.print("Lectura: ");
+    //Serial.print(lecturaCruda);
+    //Serial.print(" | Peso: ");
+    //Serial.print(peso, 2);
+    //Serial.println(" g");
   } else {
     //Serial.println("Esperando HX711...");
   }

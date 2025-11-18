@@ -16,8 +16,7 @@ String loopVaso() {
   }
   else{
     pin = "NO";
-  }
-  Serial.println("Hay vaso?  "+ String(pin)); 
+  } 
   return pin;
 }
 
