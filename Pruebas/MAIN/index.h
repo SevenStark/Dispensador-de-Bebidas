@@ -415,7 +415,7 @@ button p{
                                     <p>Peso</p>
                                 </div>    
                                 <div class="list__4__right">
-                                    <p><span id="pesoBascula">%pesoBascula%</span><br></p>
+                                    <p><span id="pesoBascula">%pesoBascula%</span></p>
                                     <p> / </p>
                                     <p>Kg</p>
                                 </div>
@@ -426,9 +426,9 @@ button p{
                                     <p>Nivel</p>
                                 </div>   
                                 <div class="list__5__right">
-                                    <p><div class=''>%Y_VALUE% </div></p>
+                                    <p><span id="nivelUltra">%nivelUltra%</span></p>
                                     <p> / </p>
-                                    <p>%</p>
+                                    <p>Litros</p>
                                 </div>
                             </div>
                     </div>
@@ -451,10 +451,11 @@ function actualizarDatos() {
             document.getElementById("vasoSel").innerText = data.vasoSel;
             document.getElementById("pesoBascula").innerText = data.pesoBascula;
             document.getElementById("permisoVaso").innerText = data.permisoVaso;
+            document.getElementById("nivelUltra").innerText = data.nivelUltra;
         });
 }
 
-setInterval(actualizarDatos, 100); // cada 300 ms
+setInterval(actualizarDatos, 300); // cada 300 ms
 </script>
 </body>
 </html>

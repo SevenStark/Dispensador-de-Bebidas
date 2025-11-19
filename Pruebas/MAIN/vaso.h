@@ -10,6 +10,7 @@ void setupVaso() {
 
 String loopVaso() {
   bool pinLector = digitalRead(pinEntrada);
+  delay(5); //antirrebotes
   
   if (pinLector == 0){
     pin = "SI"; 

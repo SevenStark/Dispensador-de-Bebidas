@@ -13,15 +13,15 @@
 float cantidad() {
   float seleccion;
   if(digitalRead(tamaño1) == LOW){
-    delay(3);                                          //evita rebotes de los botones
+    delay(5);                                          //evita rebotes de los botones
     seleccion = vasoPequeño;
   }
   else if(digitalRead(tamaño2) == LOW){
-    delay(3);                                          //evita rebotes de los botones
+    delay(5);                                          //evita rebotes de los botones
     seleccion = vasoMediano;
   }
   else if(digitalRead(tamaño3) == LOW){
-    delay(3);                                          //evita rebotes de los botones
+    delay(5);                                          //evita rebotes de los botones
     seleccion = vasoGrande;
   }
   else {

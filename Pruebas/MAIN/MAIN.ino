@@ -6,6 +6,7 @@
 #include "vaso.h"
 #include "color.h"
 #include "botones.h"
+#include "nivel.h"
 
 const char* ssid = "sevenstark";
 const char* password = "12345677";
@@ -26,6 +27,7 @@ void setup() {
     setupColor();
     setupBotones();
     setupBascula();
+    setupNivel();
 
     WiFi.begin(ssid, password);
     while (WiFi.status() != WL_CONNECTED) {
@@ -39,34 +41,36 @@ void setup() {
 }
 
 // función auxiliar para enviar JSON
-void enviarJSON(WiFiClient &client, const String &recipienteSalida, float litros, float boton, float pesoBascula, const String &permisoVaso) {
+void enviarJSON(WiFiClient &client, const String &recipienteSalida, float litros, float boton,int nivelUltra, float pesoBascula, const String &permisoVaso) {
     String json = "{";
     json += "\"recipienteSalida\":\"" + recipienteSalida + "\",";
     json += "\"litros\":" + String(litros) + ",";
     json += "\"vasoSel\":" + String(vasoSel) + ",";
     json += "\"pesoBascula\":" + String(pesoBascula) + ",";
-    json += "\"permisoVaso\":\"" + permisoVaso + "\"";
+    json += "\"permisoVaso\":\"" + permisoVaso + "\",";
+    json += "\"nivelUltra\":\"" + String(nivelUltra) + "\"";
     json += "}";
-    client.println("HTTP/1.1 200 OK");
-    client.println("Content-Type: application/json");
-    client.println("Connection: close");
-    client.println();
+    //client.println("HTTP/1.1 200 OK");
+    //client.println("Content-Type: application/json");
+    //client.println("Connection: close");
+    //client.println();
     client.print(json);
 }
 
 // función auxiliar para enviar HTML
-void enviarHTML(WiFiClient &client, const String &recipienteSalida, float litros, float boton, float pesoBascula, const String &permisoVaso) {
+void enviarHTML(WiFiClient &client, const String &recipienteSalida, float litros, float boton, int nivelUltra, float pesoBascula, const String &permisoVaso) {
     String html = pagina;
     html.replace("%recipienteSalida%", recipienteSalida);
     html.replace("%permisoVaso%", permisoVaso);
     html.replace("%litros%", String(litros));
     html.replace("%vasoSel%", String(vasoSel));
     html.replace("%pesoBascula%", String(pesoBascula));
+    html.replace("%nivelUltra%", String(nivelUltra));
 
-    client.println("HTTP/1.1 200 OK");
-    client.println("Content-type:text/html");
-    client.println("Connection: close");
-    client.println();
+    //client.println("HTTP/1.1 200 OK");
+    //client.println("Content-type:text/html");
+    //client.println("Connection: close");
+    //client.println();
     client.print(html);
 }
 
@@ -80,6 +84,8 @@ void loop() {
     float boton = cantidad();
     float pesoBascula = pesaje();
     String permisoVaso = loopVaso();
+    int nivelUltra = loopNivel();
+    
 
     String recipienteSalida;
     if (recipiente == A) recipienteSalida = "A";
@@ -116,34 +122,34 @@ void loop() {
             return;
         }
 
-        Serial.print("REQ: ");
-        Serial.println(currentReq); // ayuda a depurar qué llegó
+        //Serial.print("REQ: ");
+        //Serial.println(currentReq); // ayuda a depurar qué llegó
 
         // procesar la línea inicial (más robusto)
         // extraer la primera línea
         int lineEnd = currentReq.indexOf("\r\n");
         String firstLine = (lineEnd >= 0) ? currentReq.substring(0, lineEnd) : currentReq;
 
-        Serial.print("First line: ");
-        Serial.println(firstLine);
+        //Serial.print("First line: ");
+        //Serial.println(firstLine);
 
         // RUTA /data
         if (firstLine.indexOf("GET /data") == 0) {
-            enviarJSON(client, recipienteSalida, litros, vasoSel, pesoBascula, permisoVaso);
+            enviarJSON(client, recipienteSalida, litros, vasoSel,nivelUltra, pesoBascula, permisoVaso);
             delay(1);
             client.stop();
         }
         // RUTA raíz (handle root requests)
         else if (firstLine.indexOf("GET / ") == 0 || firstLine.indexOf("GET /HTTP") == 0 || firstLine.indexOf("GET /?") == 0 || firstLine == "GET / HTTP/1.1") {
-            enviarHTML(client, recipienteSalida, litros, vasoSel, pesoBascula, permisoVaso);
+            enviarHTML(client, recipienteSalida, litros, vasoSel, nivelUltra, pesoBascula, permisoVaso);
             delay(1);
             client.stop();
-        }
+        } 
         else {
             // petición desconocida: devolver 404 simple para evitar que el navegador espere
-            client.println("HTTP/1.1 404 Not Found");
-            client.println("Connection: close");
-            client.println();
+            //client.println("HTTP/1.1 404 Not Found");
+            //client.println("Connection: close");
+            //client.println();
             client.stop();
         }
     }
@@ -155,20 +161,18 @@ void loop() {
         vasoSel = boton;
         tiempoInicio = millis();
         sirviendo = true;
-
         activarSolo(recipiente);
-        Serial.println("DISPENSANDO...");
+        //Serial.println("DISPENSANDO...");
     }
 
     if (sirviendo && millis() - tiempoInicio >= vasoSel) {
         activarSolo(0);
         sirviendo = false;
         reiniciarYF();
-        Serial.println("BEBIDA COMPLETA ");
+        //Serial.println("BEBIDA COMPLETA");
     }
 
     if (!sirviendo) activarSolo(0);
-
-    // pequeña pausa para no saturar la CPU
-    delay(1);
+    
+    delay(1);// pequeña pausa para no saturar la CPU
 }
